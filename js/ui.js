@@ -1,6 +1,3 @@
-// Everything that draws on the screen lives in this file
-
-// Show a message under the search box (red if it is an error)
 export function setStatus(message, isError) {
   const status = document.querySelector("#status");
   status.textContent = message;
@@ -11,7 +8,6 @@ export function setStatus(message, isError) {
   }
 }
 
-// Fill the autocomplete list
 export function renderOptions(names) {
   let options = "";
   for (const name of names) {
@@ -20,8 +16,7 @@ export function renderOptions(names) {
   document.querySelector("#ingredient-options").innerHTML = options;
 }
 
-// Make one card (used for search results AND saved recipes)
-// onOpen is the function to run when "View recipe" is clicked
+//make one card used for search results 
 function createCard(id, title, image, text, onOpen) {
   const card = document.createElement("article");
   card.className = "card";
@@ -33,7 +28,6 @@ function createCard(id, title, image, text, onOpen) {
       <button>View recipe</button>
     </div>`;
 
-  // textContent keeps text typed by users safe
   card.querySelector("p").textContent = text;
 
   card.querySelector("button").addEventListener("click", function () {
@@ -42,7 +36,6 @@ function createCard(id, title, image, text, onOpen) {
   return card;
 }
 
-// Show search results from the API
 export function renderResults(meals, ingredient, onOpen) {
   const results = document.querySelector("#results");
   results.innerHTML = "";
@@ -51,7 +44,6 @@ export function renderResults(meals, ingredient, onOpen) {
   }
 }
 
-// Show saved records from the database
 export function renderSaved(records, onOpen) {
   const saved = document.querySelector("#saved");
   saved.innerHTML = "";
@@ -67,12 +59,10 @@ export function renderSaved(records, onOpen) {
   }
 }
 
-// Show a message on the community board (e.g. if the database is down)
 export function showBoardMessage(message) {
   document.querySelector("#saved").textContent = message;
 }
 
-// Fill the pop-up with the full recipe
 export function renderDetails(meal, ingredients) {
   let list = "";
   for (const item of ingredients) {

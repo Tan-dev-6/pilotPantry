@@ -2,15 +2,14 @@ import { searchByIngredient, getRecipe, getIngredients, getIngredientList } from
 import { saveRecipe, getSavedRecipes } from "./db.js";
 import { setStatus, renderOptions, renderResults, renderSaved, showBoardMessage, renderDetails } from "./ui.js";
 
-// Elements on the page
 const searchForm = document.querySelector("#search-form");
 const input = document.querySelector("#ingredient-input");
 const dialog = document.querySelector("#recipe-dialog");
 const saveForm = document.querySelector("#save-form");
 
-let currentMeal = null; // the recipe open in the pop-up
+let currentMeal = null; //recipe open in the popup
 
-// 1. SEARCH: get recipes from the API
+//get recipes from the API
 searchForm.addEventListener("submit", async function (event) {
   event.preventDefault(); // stop the page reloading
   const ingredient = input.value.trim();
@@ -27,10 +26,8 @@ searchForm.addEventListener("submit", async function (event) {
 
     setStatus(`${meals.length} recipes found.`, false);
 
-    // OFFLINE CACHE: remember this search in case the internet drops later
     localStorage.setItem("lastSearch", JSON.stringify({ ingredient: ingredient, meals: meals }));
   } catch (error) {
-    // The API could not be reached, so show the last saved search instead
     const lastSearch = JSON.parse(localStorage.getItem("lastSearch"));
 
     if (lastSearch) {
@@ -43,7 +40,7 @@ searchForm.addEventListener("submit", async function (event) {
   }
 });
 
-// 2. VIEW: show the full recipe in the pop-up
+//show the full recipe in the popup
 async function openRecipe(id) {
   try {
     currentMeal = await getRecipe(id);
@@ -58,7 +55,7 @@ document.querySelector("#close-btn").addEventListener("click", function () {
   dialog.close();
 });
 
-// 3. SAVE: add a record to the database (INSERT)
+//add a record to the database
 saveForm.addEventListener("submit", async function (event) {
   event.preventDefault();
   try {
@@ -77,7 +74,7 @@ saveForm.addEventListener("submit", async function (event) {
   }
 });
 
-// 4. LOAD: get saved records from the database (SELECT)
+//get saved records from the database 
 async function loadSaved() {
   try {
     const records = await getSavedRecipes();
@@ -87,16 +84,13 @@ async function loadSaved() {
   }
 }
 
-// 5. AUTOCOMPLETE: fill the suggestion list
+//fill the suggestion list
 async function loadAutocomplete() {
   try {
     const names = await getIngredientList();
     renderOptions(names);
   } catch (error) {
-    // Autocomplete is optional, so the site still works without it
   }
 }
-
-// Run when the page opens
 loadAutocomplete();
 loadSaved();
