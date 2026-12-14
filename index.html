@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What's Cookin'?</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>What's Cookin'?</h1>
+    <p>Type an ingredient you have. Find a meal. Waste less.</p>
+  </header>
+
+  <main>
+    <!-- Search box with autocomplete -->
+    <section class="panel">
+      <form id="search-form">
+        <label for="ingredient-input">What ingredient do you have?</label>
+        <div class="input-row">
+          <input id="ingredient-input" list="ingredient-options"
+                 placeholder="e.g. tomatoes" autocomplete="off" required>
+          <datalist id="ingredient-options"></datalist>
+          <button type="submit">Find recipes</button>
+        </div>
+      </form>
+      <p id="status"></p>
+    </section>
+
+    <!-- Results from the API -->
+    <section>
+      <h2>Recipes</h2>
+      <div id="results" class="grid"></div>
+    </section>
+
+    <!-- Records from the database -->
+    <section>
+      <h2>Community Saves</h2>
+      <div id="saved" class="grid"></div>
+    </section>
+  </main>
+
+  <!-- Pop-up for the full recipe -->
+  <dialog id="recipe-dialog">
+    <button id="close-btn" class="close">Close</button>
+    <div id="recipe-details"></div>
+
+    <form id="save-form">
+      <h3>Save this recipe</h3>
+      <input id="nickname" placeholder="Your name" required maxlength="30">
+      <textarea id="note" placeholder="Tip (optional)" maxlength="200"></textarea>
+      <button type="submit">Save to community board</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
